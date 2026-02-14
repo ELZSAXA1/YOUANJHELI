@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz San Valentín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem; /* Ajustado un poco para que no se salga en móviles */
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        /* --- BOTÓN DEL LINK EXTRA --- */
+        .special-link {
+            display: inline-block;
+            background: #fff;
+            color: #d63384;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            transition: transform 0.3s;
+            margin-top: 10px;
+            border: 2px solid #d63384;
+            margin-bottom: 20px; /* Espacio extra abajo */
+        }
+
+        .special-link:hover {
+            transform: translateY(-3px);
+            background: #d63384;
+            color: #fff;
+        }
+
+        /* Lluvia de emojis */
+        .emoji-rain {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" autoplay loop>
+        <source src="TikVid.io_7579796408346217748.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>¡Feliz San Valentín Morrr!</h1>
+        
+        <p>
+            Eres la coincidencia más bonita de mi vida.
+            Espero que este pequeño detalle te saque una sonrisa, 
+            igual que tú lo haces conmigo todos los días, te amo Morr.
+        </p>
+
+        <a href="https://elzsaxa1.github.io/YOUANJH/" class="special-link">
+            📸 Ver Nuestros Recuerdos
+        </a>
+
+        <div style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+            🎶 Escucha...
+        </div>
+    </div>
+
+    <script>
+        // SCRIPT DE AUTOPLAY INTELIGENTE
+        window.onload = function() {
+            var audio = document.getElementById("bgMusic");
+            audio.volume = 0.5; 
+            
+            // 1. Intentar reproducir ya
+            var playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    console.log("Música sonando.");
+                })
+                .catch(error => {
+                    console.log("Autoplay bloqueado. Esperando interacción.");
+                    // 2. Si falla, reproducir al primer toque en la pantalla
+                    document.body.addEventListener('click', function() {
+                        audio.play();
+                    }, { once: true });
+                    document.body.addEventListener('touchstart', function() {
+                        audio.play();
+                    }, { once: true });
+                });
+            }
+        };
+
+        // Lluvia de Emojis
+        function createEmoji() {
+            const emojis = ['❤️', '💖', '🌹', '✨', '😍', '💌'];
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji-rain');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = Math.random() * 2 + 3 + 's'; 
+            
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => {
+                emoji.remove();
+            }, 5000);
+        }
+        
+        setInterval(createEmoji, 400);
+    </script>
+</body>
+</html>
